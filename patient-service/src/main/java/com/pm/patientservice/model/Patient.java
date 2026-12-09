@@ -1,81 +1,118 @@
+
 package com.pm.patientservice.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.UUID;
 
 @Entity
+@Table(name = "patients")
 public class Patient {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @NotNull
-    private String name;
+    @NotBlank
+    @Column(name = "first_name", nullable = false, length = 100)
+    private String firstName;
 
-    @NotNull
+    @NotBlank
+    @Column(name = "last_name", nullable = false, length = 100)
+    private String lastName;
+
+    @NotBlank
     @Email
-    @Column(unique = true)
+    @Column(name = "email", nullable = false, length = 255)
     private String email;
 
     @NotNull
-    private String address;
-
-    @NotNull
+    @Column(name = "date_of_birth", nullable = false)
     private LocalDate dateOfBirth;
 
     @NotNull
-    private LocalDate registeredDate;
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private OffsetDateTime createdAt;
 
-    public @NotNull @Email String getEmail() {
-        return email;
+    @NotNull
+    @Column(name = "updated_at", nullable = false)
+    private OffsetDateTime updatedAt;
+
+    @Column(name = "status", nullable = false, length = 20)
+    private String status = "ACTIVE";
+
+    @PrePersist
+    protected void onCreate() {
+        OffsetDateTime now = OffsetDateTime.now(
+                java.time.ZoneOffset.UTC
+        );
+        createdAt = now;
+        updatedAt = now;
     }
 
-    public void setEmail(@NotNull @Email String email) {
-        this.email = email;
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = OffsetDateTime.now(
+                java.time.ZoneOffset.UTC
+        );
     }
 
-    public @NotNull String getAddress() {
-        return address;
-    }
-
-    public void setAddress(@NotNull String address) {
-        this.address = address;
-    }
-
-    public @NotNull LocalDate getDateOfBirth() {
-        return dateOfBirth;
-    }
-
-    public void setDateOfBirth(@NotNull LocalDate dateOfBirth) {
-        this.dateOfBirth = dateOfBirth;
-    }
-
-    public @NotNull LocalDate getRegisteredDate() {
-        return registeredDate;
-    }
-
-    public void setRegisteredDate(@NotNull LocalDate registeredDate) {
-        this.registeredDate = registeredDate;
-    }
+    // Getters and setters
 
     public UUID getId() {
         return id;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public @NotNull String getName() {
-        return name;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public void setName(@NotNull String name) {
-        this.name = name;
+    public String getLastName() {
+        return lastName;
     }
 
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 }

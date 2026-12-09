@@ -7,24 +7,23 @@ import com.pm.patientservice.model.Patient;
 import java.time.LocalDate;
 
 public class PatientDTOMapper {
-    public static PatientResponseDTO convertTODTO(Patient patient){
+    public static PatientResponseDTO toResponseDTO(Patient patient){
         PatientResponseDTO patientResponseDTO = new PatientResponseDTO();
-        patientResponseDTO.setAddress(patient.getAddress());
         patientResponseDTO.setDateOfBirth(patient.getDateOfBirth());
         patientResponseDTO.setEmail(patient.getEmail());
         patientResponseDTO.setId(patient.getId());
-        patientResponseDTO.setName(patient.getName());
+        patientResponseDTO.setFirstName(patient.getFirstName());
+        patientResponseDTO.setLastName(patient.getLastName());
 
         return patientResponseDTO;
     }
 
-    public static Patient convertTOModel(PatientRequestDTO patientRequestDTO){
+    public static Patient toEntity(PatientRequestDTO patientRequestDTO){
         Patient patient = new Patient();
-        patient.setAddress(patientRequestDTO.getAddress());
-        patient.setDateOfBirth(LocalDate.parse(patientRequestDTO.getDateOfBirth()));
-        patient.setEmail(patientRequestDTO.getEmail());
-        patient.setRegisteredDate(LocalDate.parse(patientRequestDTO.getRegisteredDate()));
-        patient.setName(patientRequestDTO.getName());
+        patient.setDateOfBirth(patientRequestDTO.getDateOfBirth());
+        patient.setEmail(patientRequestDTO.getEmail());;
+        patient.setFirstName(patientRequestDTO.getFirstName());
+        patient.setLastName(patientRequestDTO.getLastName());
 
         return patient;
     }

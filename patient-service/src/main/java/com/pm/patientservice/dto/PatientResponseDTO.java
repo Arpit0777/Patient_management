@@ -4,8 +4,28 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 public class PatientResponseDTO {
-    public UUID id;
-    public String name;
+    private UUID id;
+    private String firstName;
+    private String lastName;
+    private String email;
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public LocalDate dateOfBirth;
 
     public String getEmail() {
         return email;
@@ -13,14 +33,6 @@ public class PatientResponseDTO {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
     }
 
     public LocalDate getDateOfBirth() {
@@ -31,14 +43,6 @@ public class PatientResponseDTO {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
     public UUID getId() {
         return id;
     }
@@ -47,7 +51,5 @@ public class PatientResponseDTO {
         this.id = id;
     }
 
-    public String email;
-    public String address;
-    public LocalDate dateOfBirth;
+
 }
