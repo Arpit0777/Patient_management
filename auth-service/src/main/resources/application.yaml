@@ -4,6 +4,10 @@ server:
 spring:
   application:
     name: auth-service
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:4043
   datasource:
     url: jdbc:postgresql://localhost:5433/auth_db
     username: ${AUTH_DB_USERNAME}
@@ -27,3 +31,10 @@ spring:
       web:
         exposure:
           include: health,info
+
+security:
+  jwt:
+    keystore-path: ./secrets/medicore-signing.p12
+    keystore-password: ${JWT_KEYSTORE_PASSWORD}
+    key-alias: medicore-signing
+    key-id: medicore-signing-2027-01
